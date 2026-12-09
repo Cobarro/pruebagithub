@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linterna en la Oscuridad</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            cursor: none;
+        }
+        .mensaje-secreto {
+            font-size: 2rem;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+            padding: 2rem;
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+        .oscuridad {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            background: radial-gradient(
+                circle 130px at var(--x, 50%) var(--y, 50%),
+                transparent 0%,
+                rgba(0, 0, 0, 0.98) 100%
+            );
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mensaje-secreto">
+        <p>El código secreto es: <strong>4815162342</strong></p>
+        <p style="font-size: 1rem; color: #a1a1aa; margin-top: 1rem;">(Mueve el ratón para explorar)</p>
+    </div>
+
+    <div class="oscuridad" id="capa"></div>
+
+    <script>
+        const capa = document.getElementById('capa');
+
+        document.addEventListener('mousemove', (e) => {
+            capa.style.setProperty('--x', e.clientX + 'px');
+            capa.style.setProperty('--y', e.clientY + 'px');
+        });
+    </script>
+
+</body>
+</html>
